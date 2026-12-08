@@ -27,15 +27,21 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         model: "claude-sonnet-4-6",
-        max_tokens: 1000,
+        max_tokens: 4000,
         system: systemPrompt,
         messages: [{ role: "user", content: userPrompt }],
       }),
     });
 
     const data = await response.json();
+   
+  console.log("CLAUDE RESPONSE:");
+console.log(JSON.stringify(data, null, 2));
+    
 
     if (!response.ok) {
+      console.log("Anthropic Error:", data);
+    
       return NextResponse.json(
         { error: data.error?.message || "Anthropic request failed" },
         { status: response.status }
